@@ -1,0 +1,251 @@
+obligor_id,sector,rating,origination_rating,seniority,lgd,ead,maturity_years
+OBL-0001,Utilities,BB,BB,Subordinated,0.65,14.8,1
+OBL-0002,Materials,B,B,Secured,0.3,29.64,4
+OBL-0003,Consumer,BB,BBB,Senior unsecured,0.45,1.25,7
+OBL-0004,Utilities,A,AA,Senior unsecured,0.45,13.41,3
+OBL-0005,Telecoms,BBB,BBB,Subordinated,0.65,24.46,4
+OBL-0006,Industrials,B,B,Secured,0.3,27.71,1
+OBL-0007,Materials,AAA,AAA,Secured,0.3,69.32,3
+OBL-0008,Real estate,B,B,Senior unsecured,0.45,41.66,1
+OBL-0009,Technology,B,B,Secured,0.3,19.87,1
+OBL-0010,Industrials,BBB,BBB,Secured,0.3,19.68,6
+OBL-0011,Materials,BBB,AA,Senior unsecured,0.45,30.46,7
+OBL-0012,Energy,BBB,BBB,Subordinated,0.65,9.23,7
+OBL-0013,Telecoms,A,AA,Senior unsecured,0.45,14.47,6
+OBL-0014,Industrials,BBB,BB,Senior unsecured,0.45,33.91,1
+OBL-0015,Consumer,BBB,BBB,Senior unsecured,0.45,87.33,7
+OBL-0016,Consumer,BBB,AA,Senior unsecured,0.45,13.0,1
+OBL-0017,Utilities,D,B,Senior unsecured,0.45,14.36,2
+OBL-0018,Utilities,B,BB,Senior unsecured,0.45,17.93,2
+OBL-0019,Energy,BB,AA,Senior unsecured,0.45,50.25,6
+OBL-0020,Consumer,CCC/C,CCC/C,Secured,0.3,14.6,1
+OBL-0021,Energy,A,A,Secured,0.3,56.29,7
+OBL-0022,Consumer,A,BBB,Senior unsecured,0.45,6.28,2
+OBL-0023,Transport,BB,BB,Secured,0.3,12.69,7
+OBL-0024,Telecoms,AA,AAA,Subordinated,0.65,12.55,5
+OBL-0025,Technology,AA,AAA,Senior unsecured,0.45,30.44,2
+OBL-0026,Real estate,BBB,BBB,Secured,0.3,38.43,3
+OBL-0027,Healthcare,BBB,A,Subordinated,0.65,3.86,1
+OBL-0028,Real estate,B,B,Secured,0.3,6.58,4
+OBL-0029,Consumer,BB,A,Senior unsecured,0.45,20.31,5
+OBL-0030,Industrials,BBB,BBB,Secured,0.3,8.29,2
+OBL-0031,Utilities,BBB,A,Subordinated,0.65,3.81,7
+OBL-0032,Transport,A,BBB,Senior unsecured,0.45,38.19,5
+OBL-0033,Healthcare,AAA,AAA,Senior unsecured,0.45,23.4,3
+OBL-0034,Utilities,A,AAA,Secured,0.3,23.38,3
+OBL-0035,Consumer,BB,BBB,Senior unsecured,0.45,9.78,6
+OBL-0036,Healthcare,A,A,Senior unsecured,0.45,37.87,3
+OBL-0037,Utilities,BBB,AA,Senior unsecured,0.45,12.09,7
+OBL-0038,Utilities,AAA,AAA,Subordinated,0.65,40.24,4
+OBL-0039,Industrials,B,BBB,Senior unsecured,0.45,6.6,5
+OBL-0040,Consumer,A,AAA,Senior unsecured,0.45,6.95,7
+OBL-0041,Telecoms,BBB,BBB,Senior unsecured,0.45,18.03,7
+OBL-0042,Energy,B,BB,Senior unsecured,0.45,7.97,2
+OBL-0043,Energy,BBB,AA,Secured,0.3,27.55,4
+OBL-0044,Healthcare,B,B,Senior unsecured,0.45,18.96,6
+OBL-0045,Transport,BB,B,Secured,0.3,6.54,3
+OBL-0046,Telecoms,BB,BB,Senior unsecured,0.45,16.02,3
+OBL-0047,Transport,A,A,Senior unsecured,0.45,10.93,5
+OBL-0048,Materials,BBB,AAA,Secured,0.3,34.2,7
+OBL-0049,Telecoms,BBB,AA,Senior unsecured,0.45,8.49,4
+OBL-0050,Utilities,B,B,Secured,0.3,10.1,3
+OBL-0051,Utilities,BBB,BBB,Subordinated,0.65,44.62,6
+OBL-0052,Healthcare,BB,BBB,Senior unsecured,0.45,112.48,4
+OBL-0053,Energy,AA,AA,Senior unsecured,0.45,90.66,3
+OBL-0054,Industrials,BBB,BB,Senior unsecured,0.45,15.88,7
+OBL-0055,Consumer,BBB,A,Senior unsecured,0.45,18.27,5
+OBL-0056,Materials,A,AA,Senior unsecured,0.45,59.63,5
+OBL-0057,Real estate,B,CCC/C,Secured,0.3,13.41,6
+OBL-0058,Industrials,BBB,AA,Senior unsecured,0.45,6.23,1
+OBL-0059,Consumer,CCC/C,B,Senior unsecured,0.45,16.66,6
+OBL-0060,Consumer,BB,A,Subordinated,0.65,22.52,1
+OBL-0061,Real estate,BB,A,Secured,0.3,7.11,1
+OBL-0062,Utilities,BB,BBB,Senior unsecured,0.45,3.41,7
+OBL-0063,Materials,BB,BB,Senior unsecured,0.45,4.12,2
+OBL-0064,Materials,A,A,Senior unsecured,0.45,27.3,1
+OBL-0065,Telecoms,BBB,A,Secured,0.3,7.58,5
+OBL-0066,Transport,A,BBB,Senior unsecured,0.45,13.21,3
+OBL-0067,Energy,BBB,BBB,Secured,0.3,18.16,3
+OBL-0068,Technology,A,AA,Secured,0.3,26.19,7
+OBL-0069,Utilities,CCC/C,BBB,Subordinated,0.65,11.1,4
+OBL-0070,Consumer,A,AAA,Secured,0.3,23.5,1
+OBL-0071,Utilities,BB,A,Senior unsecured,0.45,6.73,5
+OBL-0072,Industrials,BBB,BBB,Senior unsecured,0.45,10.83,2
+OBL-0073,Energy,B,B,Senior unsecured,0.45,5.97,3
+OBL-0074,Materials,BB,BB,Senior unsecured,0.45,41.54,2
+OBL-0075,Real estate,A,AA,Senior unsecured,0.45,14.64,7
+OBL-0076,Telecoms,B,BB,Senior unsecured,0.45,7.71,1
+OBL-0077,Materials,CCC/C,CCC/C,Senior unsecured,0.45,10.92,4
+OBL-0078,Energy,B,BB,Senior unsecured,0.45,12.29,4
+OBL-0079,Telecoms,BB,BBB,Senior unsecured,0.45,28.18,4
+OBL-0080,Materials,A,AAA,Senior unsecured,0.45,3.57,5
+OBL-0081,Telecoms,A,AA,Senior unsecured,0.45,5.9,1
+OBL-0082,Technology,B,B,Senior unsecured,0.45,10.67,3
+OBL-0083,Telecoms,BBB,AAA,Senior unsecured,0.45,146.51,4
+OBL-0084,Real estate,A,A,Senior unsecured,0.45,35.45,1
+OBL-0085,Real estate,B,CCC/C,Senior unsecured,0.45,13.57,6
+OBL-0086,Healthcare,BB,A,Senior unsecured,0.45,28.47,6
+OBL-0087,Real estate,BB,BB,Senior unsecured,0.45,95.56,4
+OBL-0088,Industrials,BBB,A,Senior unsecured,0.45,12.15,6
+OBL-0089,Transport,BBB,BBB,Secured,0.3,10.79,4
+OBL-0090,Technology,A,AA,Senior unsecured,0.45,44.65,4
+OBL-0091,Materials,AA,AA,Senior unsecured,0.45,23.4,4
+OBL-0092,Consumer,B,A,Senior unsecured,0.45,27.45,1
+OBL-0093,Energy,BBB,A,Senior unsecured,0.45,9.49,2
+OBL-0094,Transport,BBB,AAA,Senior unsecured,0.45,84.76,4
+OBL-0095,Utilities,BBB,AA,Senior unsecured,0.45,69.87,1
+OBL-0096,Healthcare,BB,A,Secured,0.3,24.96,5
+OBL-0097,Utilities,AA,A,Senior unsecured,0.45,27.77,3
+OBL-0098,Materials,BBB,AA,Subordinated,0.65,2.42,3
+OBL-0099,Materials,AA,AAA,Senior unsecured,0.45,26.63,7
+OBL-0100,Materials,A,A,Senior unsecured,0.45,12.6,7
+OBL-0101,Telecoms,CCC/C,CCC/C,Senior unsecured,0.45,22.17,4
+OBL-0102,Real estate,BB,BBB,Senior unsecured,0.45,27.72,3
+OBL-0103,Transport,BBB,BBB,Senior unsecured,0.45,11.03,6
+OBL-0104,Energy,BBB,BBB,Senior unsecured,0.45,3.28,4
+OBL-0105,Materials,B,BBB,Secured,0.3,20.89,6
+OBL-0106,Telecoms,BBB,AA,Secured,0.3,7.7,1
+OBL-0107,Technology,BB,BBB,Secured,0.3,11.14,5
+OBL-0108,Healthcare,BB,A,Senior unsecured,0.45,8.71,4
+OBL-0109,Consumer,BBB,BBB,Subordinated,0.65,11.03,2
+OBL-0110,Industrials,BBB,A,Senior unsecured,0.45,1.88,6
+OBL-0111,Consumer,BB,BB,Senior unsecured,0.45,44.85,4
+OBL-0112,Industrials,B,B,Senior unsecured,0.45,18.84,6
+OBL-0113,Real estate,A,A,Senior unsecured,0.45,40.78,6
+OBL-0114,Telecoms,B,B,Subordinated,0.65,89.11,2
+OBL-0115,Transport,AAA,AAA,Subordinated,0.65,15.31,6
+OBL-0116,Healthcare,BB,BB,Senior unsecured,0.45,2.96,7
+OBL-0117,Transport,B,B,Secured,0.3,6.71,4
+OBL-0118,Industrials,A,BBB,Subordinated,0.65,5.06,6
+OBL-0119,Utilities,BBB,BBB,Senior unsecured,0.45,9.55,6
+OBL-0120,Healthcare,B,BBB,Senior unsecured,0.45,16.11,3
+OBL-0121,Consumer,AAA,AAA,Secured,0.3,2.47,6
+OBL-0122,Healthcare,BB,BBB,Subordinated,0.65,20.42,3
+OBL-0123,Utilities,B,CCC/C,Secured,0.3,3.85,7
+OBL-0124,Technology,BBB,BBB,Senior unsecured,0.45,19.6,6
+OBL-0125,Telecoms,BB,AA,Secured,0.3,13.59,4
+OBL-0126,Telecoms,A,AA,Senior unsecured,0.45,11.31,2
+OBL-0127,Real estate,A,BBB,Senior unsecured,0.45,14.05,6
+OBL-0128,Telecoms,BBB,A,Senior unsecured,0.45,9.23,5
+OBL-0129,Energy,A,AAA,Senior unsecured,0.45,8.64,4
+OBL-0130,Consumer,BBB,BBB,Senior unsecured,0.45,3.3,6
+OBL-0131,Utilities,CCC/C,CCC/C,Senior unsecured,0.45,14.61,7
+OBL-0132,Consumer,BB,A,Senior unsecured,0.45,78.97,4
+OBL-0133,Real estate,BBB,BBB,Senior unsecured,0.45,89.17,3
+OBL-0134,Technology,BBB,AAA,Secured,0.3,49.29,7
+OBL-0135,Utilities,CCC/C,CCC/C,Secured,0.3,28.31,5
+OBL-0136,Materials,BBB,BBB,Senior unsecured,0.45,8.16,4
+OBL-0137,Materials,CCC/C,BB,Senior unsecured,0.45,54.96,2
+OBL-0138,Utilities,BBB,BBB,Secured,0.3,14.26,4
+OBL-0139,Telecoms,BBB,BB,Senior unsecured,0.45,14.1,7
+OBL-0140,Transport,B,BBB,Senior unsecured,0.45,11.54,2
+OBL-0141,Materials,BB,AA,Senior unsecured,0.45,16.29,7
+OBL-0142,Healthcare,BB,AA,Secured,0.3,10.14,7
+OBL-0143,Consumer,BBB,BBB,Senior unsecured,0.45,13.91,6
+OBL-0144,Energy,B,B,Secured,0.3,5.65,3
+OBL-0145,Technology,BBB,BBB,Senior unsecured,0.45,10.72,6
+OBL-0146,Materials,B,BB,Senior unsecured,0.45,116.81,5
+OBL-0147,Technology,AA,AAA,Senior unsecured,0.45,14.09,7
+OBL-0148,Industrials,BBB,AA,Secured,0.3,12.1,3
+OBL-0149,Technology,BBB,BBB,Senior unsecured,0.45,24.22,5
+OBL-0150,Utilities,CCC/C,BBB,Senior unsecured,0.45,28.37,7
+OBL-0151,Telecoms,A,A,Senior unsecured,0.45,5.51,7
+OBL-0152,Consumer,B,CCC/C,Secured,0.3,12.45,7
+OBL-0153,Real estate,BB,BB,Subordinated,0.65,34.28,1
+OBL-0154,Technology,BB,B,Secured,0.3,19.12,1
+OBL-0155,Technology,BB,BBB,Secured,0.3,16.74,1
+OBL-0156,Telecoms,CCC/C,BBB,Secured,0.3,60.74,7
+OBL-0157,Real estate,BBB,BB,Secured,0.3,8.15,3
+OBL-0158,Healthcare,BBB,BB,Senior unsecured,0.45,16.16,5
+OBL-0159,Energy,A,A,Senior unsecured,0.45,9.39,3
+OBL-0160,Industrials,AA,AA,Senior unsecured,0.45,57.36,1
+OBL-0161,Real estate,A,AA,Secured,0.3,2.59,7
+OBL-0162,Technology,B,BB,Secured,0.3,8.21,4
+OBL-0163,Consumer,B,A,Secured,0.3,9.32,3
+OBL-0164,Utilities,A,A,Senior unsecured,0.45,27.25,1
+OBL-0165,Real estate,BB,AA,Senior unsecured,0.45,25.89,1
+OBL-0166,Industrials,BBB,AA,Subordinated,0.65,52.65,4
+OBL-0167,Healthcare,BB,A,Senior unsecured,0.45,3.64,6
+OBL-0168,Energy,BB,BB,Senior unsecured,0.45,29.47,2
+OBL-0169,Transport,BBB,BBB,Senior unsecured,0.45,11.52,4
+OBL-0170,Industrials,CCC/C,BBB,Senior unsecured,0.45,8.24,3
+OBL-0171,Transport,BBB,AA,Secured,0.3,24.38,5
+OBL-0172,Healthcare,BB,BB,Secured,0.3,6.55,3
+OBL-0173,Transport,BB,A,Senior unsecured,0.45,2.31,7
+OBL-0174,Real estate,A,AAA,Senior unsecured,0.45,10.75,5
+OBL-0175,Materials,AA,AA,Secured,0.3,3.9,2
+OBL-0176,Healthcare,BBB,BB,Senior unsecured,0.45,8.36,6
+OBL-0177,Telecoms,BB,BB,Senior unsecured,0.45,20.96,5
+OBL-0178,Energy,B,B,Secured,0.3,19.86,7
+OBL-0179,Materials,BB,BB,Secured,0.3,62.57,7
+OBL-0180,Utilities,A,BBB,Secured,0.3,12.53,3
+OBL-0181,Telecoms,B,CCC/C,Secured,0.3,3.77,5
+OBL-0182,Consumer,B,B,Subordinated,0.65,7.6,4
+OBL-0183,Healthcare,B,B,Secured,0.3,6.56,4
+OBL-0184,Telecoms,BBB,BBB,Secured,0.3,5.01,1
+OBL-0185,Energy,B,B,Secured,0.3,22.2,6
+OBL-0186,Telecoms,AA,AAA,Senior unsecured,0.45,8.39,3
+OBL-0187,Telecoms,AA,AA,Secured,0.3,2.53,1
+OBL-0188,Technology,AA,AA,Senior unsecured,0.45,28.09,7
+OBL-0189,Transport,A,AA,Secured,0.3,13.57,3
+OBL-0190,Technology,A,BBB,Secured,0.3,20.68,1
+OBL-0191,Utilities,A,AAA,Senior unsecured,0.45,16.5,4
+OBL-0192,Materials,BB,AA,Secured,0.3,26.48,7
+OBL-0193,Transport,AA,AA,Senior unsecured,0.45,15.52,6
+OBL-0194,Energy,BB,AA,Senior unsecured,0.45,45.63,5
+OBL-0195,Healthcare,A,A,Senior unsecured,0.45,21.99,3
+OBL-0196,Materials,BB,AA,Senior unsecured,0.45,21.35,3
+OBL-0197,Healthcare,AA,AAA,Secured,0.3,21.69,2
+OBL-0198,Energy,BBB,BBB,Subordinated,0.65,4.04,6
+OBL-0199,Transport,B,CCC/C,Subordinated,0.65,12.93,6
+OBL-0200,Transport,BBB,BBB,Senior unsecured,0.45,11.88,3
+OBL-0201,Utilities,B,BB,Secured,0.3,18.08,3
+OBL-0202,Real estate,BB,BB,Senior unsecured,0.45,4.42,7
+OBL-0203,Healthcare,BB,BBB,Senior unsecured,0.45,65.28,7
+OBL-0204,Utilities,A,BBB,Senior unsecured,0.45,16.48,1
+OBL-0205,Energy,BB,BB,Secured,0.3,5.04,2
+OBL-0206,Telecoms,AA,A,Subordinated,0.65,3.22,1
+OBL-0207,Healthcare,B,A,Subordinated,0.65,11.65,3
+OBL-0208,Industrials,CCC/C,B,Secured,0.3,13.84,6
+OBL-0209,Energy,B,BBB,Secured,0.3,7.86,5
+OBL-0210,Materials,AA,A,Secured,0.3,16.3,4
+OBL-0211,Utilities,BBB,BBB,Senior unsecured,0.45,8.42,2
+OBL-0212,Healthcare,BBB,BBB,Subordinated,0.65,24.64,2
+OBL-0213,Technology,A,AA,Subordinated,0.65,7.81,6
+OBL-0214,Real estate,BB,A,Senior unsecured,0.45,14.49,4
+OBL-0215,Telecoms,B,BB,Senior unsecured,0.45,36.2,1
+OBL-0216,Real estate,BBB,BBB,Senior unsecured,0.45,151.8,3
+OBL-0217,Materials,B,A,Senior unsecured,0.45,6.06,5
+OBL-0218,Industrials,B,B,Subordinated,0.65,9.87,4
+OBL-0219,Healthcare,A,A,Senior unsecured,0.45,7.04,6
+OBL-0220,Energy,BB,BBB,Secured,0.3,30.38,6
+OBL-0221,Technology,B,BBB,Senior unsecured,0.45,5.34,1
+OBL-0222,Utilities,A,A,Secured,0.3,9.7,6
+OBL-0223,Industrials,BB,BB,Senior unsecured,0.45,14.61,5
+OBL-0224,Industrials,BB,BBB,Senior unsecured,0.45,6.22,1
+OBL-0225,Healthcare,BB,A,Senior unsecured,0.45,6.34,7
+OBL-0226,Utilities,A,A,Subordinated,0.65,9.78,5
+OBL-0227,Industrials,BB,A,Senior unsecured,0.45,2.27,2
+OBL-0228,Telecoms,BB,BBB,Secured,0.3,4.08,7
+OBL-0229,Technology,B,BB,Secured,0.3,10.34,1
+OBL-0230,Telecoms,B,BB,Secured,0.3,17.14,4
+OBL-0231,Consumer,BBB,BBB,Secured,0.3,12.69,1
+OBL-0232,Materials,BB,BBB,Secured,0.3,3.04,6
+OBL-0233,Utilities,B,A,Senior unsecured,0.45,9.88,6
+OBL-0234,Materials,B,B,Subordinated,0.65,30.77,1
+OBL-0235,Materials,A,AAA,Secured,0.3,24.74,3
+OBL-0236,Consumer,AA,AAA,Subordinated,0.65,13.97,7
+OBL-0237,Consumer,BB,BB,Senior unsecured,0.45,6.75,2
+OBL-0238,Telecoms,A,AAA,Subordinated,0.65,26.47,5
+OBL-0239,Technology,BB,BB,Senior unsecured,0.45,8.91,4
+OBL-0240,Energy,CCC/C,CCC/C,Secured,0.3,5.24,7
+OBL-0241,Utilities,BBB,BBB,Senior unsecured,0.45,7.29,6
+OBL-0242,Materials,A,A,Secured,0.3,55.23,6
+OBL-0243,Energy,BBB,BBB,Secured,0.3,18.29,1
+OBL-0244,Materials,BB,B,Senior unsecured,0.45,42.58,7
+OBL-0245,Industrials,A,AA,Senior unsecured,0.45,9.74,4
+OBL-0246,Utilities,BBB,AAA,Secured,0.3,34.9,1
+OBL-0247,Real estate,A,AAA,Secured,0.3,8.73,1
+OBL-0248,Healthcare,BB,AA,Subordinated,0.65,13.02,6
+OBL-0249,Utilities,B,B,Secured,0.3,140.58,7
+OBL-0250,Energy,BBB,BBB,Senior unsecured,0.45,29.92,2
