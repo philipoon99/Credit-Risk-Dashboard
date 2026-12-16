@@ -95,16 +95,14 @@ def backtest(df: pd.DataFrame, target: str, start: str = "2000-01-01", refit_eve
     d = df.dropna(subset=[target])
     dates = d.index[d.index >= pd.Timestamp(start)]
     preds = {name: pd.Series(np.nan, index=dates) for name in MODELS}
-    fitted: dict = {}
-    for i, t in enumerate(dates):
-        if i % refit_every == 0:
-            train = d[d.index <= t - pd.DateOffset(months=HORIZON)]
-            if train[target].nunique() < 2:
-                fitted = {}
-            else:
-                fitted = {n: f().fit(train[list(FEATURES)], train[target]) for n, f in MODELS.items()}
-        for n, m in fitted.items():
-            preds[n].loc[t] = m.predict_proba(d.loc[[t], list(FEATURES)])[0, 1]
+    for i in range(0, len(dates), refit_every):
+        block = dates[i:i + refit_every]    # predicted in one call: month-by-month calls are far slower
+        train = d[d.index <= block[0] - pd.DateOffset(months=HORIZON)]
+        if train[target].nunique() < 2:
+            continue
+        for n, f in MODELS.items():
+            m = f().fit(train[list(FEATURES)], train[target])
+            preds[n].loc[block] = m.predict_proba(d.loc[block, list(FEATURES)])[:, 1]
     out = pd.DataFrame(preds)
     out["actual"] = d.loc[dates, target]
     return out
