@@ -38,6 +38,7 @@ No API keys are needed. Open a module directly with
 | Module | What it shows |
 |---|---|
 | Overview | Stress index, cycle regime, recession probability, key spreads, DQ status |
+| Daily credit news | Previous day's decisions and events ranked by relevance to credit risk, from 32 feeds of central banks, regulators, governments and established newsrooms |
 | Rates & yield curve | Curve snapshot vs 1y/2y ago; 10Y−2Y and 10Y−3M history with recessions |
 | Credit spreads | Moody's Baa/Aaa spreads since 1986, ICE BofA IG/BBB/HY OAS, percentiles, spread-shock price impact |
 | Macro & credit conditions | GDP, unemployment, CPI, Fed funds, delinquency, charge-offs, SLOOS tightening, C&I loan growth |
@@ -87,6 +88,14 @@ and Malaysia (57) among the highest readings in 1998, the Asian financial crisis
 deficits, and its reserves look thin relative to its very large re-export imports; Japan's debt is
 domestically held; China's headline debt excludes LGFV borrowing; free long-run yield series for
 Singapore and ASEAN markets are not available through these APIs.
+
+## Daily credit news
+
+Opens on the previous calendar day (this computer's timezone) and refreshes itself when the last attempt is over an hour old.
+Sources are listed in `cit/news_config.py`. Ranking is a transparent keyword score (topic weight, official source,
+decision wording, coverage by several outlets), **not a prediction**. Feeds carry only recent items, so history builds up in
+`data/news.sqlite` as the app is used. MAS, US Treasury, IMF and UK FCA offer no working public feed and are covered only
+through newsrooms.
 
 ## Findings so far (data to Dec 2026)
 

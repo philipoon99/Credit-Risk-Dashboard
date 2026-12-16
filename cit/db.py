@@ -48,6 +48,21 @@ CREATE TABLE IF NOT EXISTS dq_results (
     status    TEXT,
     detail    TEXT
 );
+CREATE TABLE IF NOT EXISTS news_items (
+    url       TEXT PRIMARY KEY,
+    feed      TEXT NOT NULL,
+    title     TEXT NOT NULL,
+    summary   TEXT,
+    published TEXT NOT NULL,
+    date_only INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS news_feeds (
+    feed         TEXT PRIMARY KEY,
+    last_attempt TEXT,
+    status       TEXT,
+    n_items      INTEGER,
+    message      TEXT
+);
 """
 
 

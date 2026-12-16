@@ -1,12 +1,29 @@
 """Render every page of the Streamlit app headlessly (needs the downloaded database)."""
+import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from cit import news_ingest
 from cit.config import DB_PATH
 
-PAGES = ["Overview", "Rates & yield curve", "Credit spreads", "Macro & credit conditions",
+PAGES = ["Overview", "Daily credit news", "Rates & yield curve", "Credit spreads", "Macro & credit conditions",
          "Credit cycle", "Early warning", "Credit migration", "Stress testing", "Sovereign risk (Asia)",
          "Data quality"]
+
+
+@pytest.fixture(autouse=True)
+def offline_news(tmp_path, monkeypatch):
+    """Give the news page one stored story and no network access."""
+    monkeypatch.setattr(news_ingest, "NEWS_DB_PATH", tmp_path / "news.sqlite")
+    story = ("https://example.org/1", "fed", "Fed raises interest rates by 25 basis points [$5bn]", "",
+             pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=1), True)
+
+    def fake_fetch(feed):
+        if feed.key != "fed":
+            raise RuntimeError("offline")
+        return [story]
+
+    monkeypatch.setattr(news_ingest, "fetch_feed", fake_fetch)
 
 
 @pytest.mark.skipif(not DB_PATH.exists(), reason="run scripts/refresh_data.py first")
@@ -16,3 +33,20 @@ def test_page_renders(page):
     at.run()
     at.sidebar.radio[0].set_value(page).run()
     assert not at.exception, at.exception
+
+
+@pytest.mark.skipif(not DB_PATH.exists(), reason="run scripts/refresh_data.py first")
+@pytest.mark.parametrize("page, slug", [("Credit spreads", "spreads"), ("Credit cycle", "cycle"),
+                                        ("Credit migration", "migration"), ("Stress testing", "stress")])
+def test_page_survives_rerun_and_deep_link(page, slug):
+    at = AppTest.from_file("app/streamlit_app.py", default_timeout=300)
+    at.run()
+    at.sidebar.radio[0].set_value(page).run()
+    at.run()  # any widget interaction reruns the script; the page must not change
+    assert at.sidebar.radio[0].value == page
+
+    linked = AppTest.from_file("app/streamlit_app.py", default_timeout=300)
+    linked.query_params["page"] = slug
+    linked.run()
+    assert not linked.exception, linked.exception
+    assert linked.sidebar.radio[0].value == page

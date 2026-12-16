@@ -19,6 +19,7 @@ from cit.analytics import cycle, early_warning as ew, migration as mig, panel as
 from cit.config import DB_PATH, PORTFOLIO_PATH, SERIES, SERIES_BY_ID  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news_page  # noqa: E402
 import sovereign_page  # noqa: E402
 
 st.set_page_config(page_title="Credit Intelligence Terminal", layout="wide")
@@ -94,15 +95,18 @@ V = db_version()
 series, actual, known = load(V)
 usrec = series.get("USREC")
 
-PAGES = ["Overview", "Rates & yield curve", "Credit spreads", "Macro & credit conditions",
-         "Credit cycle", "Early warning", "Credit migration", "Stress testing", "Sovereign risk (Asia)",
-         "Data quality"]
+# Page name -> unique ?page= value. Slugs must be unique: the radio's default comes from the URL on every run.
+PAGE_SLUGS = {"Overview": "overview", "Daily credit news": "news", "Rates & yield curve": "rates", "Credit spreads": "spreads",
+              "Macro & credit conditions": "macro", "Credit cycle": "cycle", "Early warning": "early",
+              "Credit migration": "migration", "Stress testing": "stress", "Sovereign risk (Asia)": "sovereign",
+              "Data quality": "data"}
+PAGES = list(PAGE_SLUGS)
 with st.sidebar:
     st.markdown("### Credit Intelligence Terminal")
-    qp = st.query_params.get("page", "")
-    start = next((i for i, p in enumerate(PAGES) if p.lower().startswith(qp.lower())), 0) if qp else 0
+    qp = st.query_params.get("page", "").lower()
+    start = next((i for i, slug in enumerate(PAGE_SLUGS.values()) if slug == qp), 0)
     page = st.radio("Module", PAGES, index=start, label_visibility="collapsed")
-    st.query_params["page"] = page.split()[0].lower()
+    st.query_params["page"] = PAGE_SLUGS[page]
     st.divider()
     meta = db.read_table("series_meta")
     st.caption(f"Data: FRED, IMF, World Bank, BIS. Last refresh "
@@ -152,6 +156,12 @@ if page == "Overview":
     st.caption(f"Data quality: {viz.STATUS_ICON['PASS']} {n.get('PASS', 0)} passed · "
                f"{viz.STATUS_ICON['WARN']} {n.get('WARN', 0)} warnings · "
                f"{viz.STATUS_ICON['FAIL']} {n.get('FAIL', 0)} failures (see 'Data quality').")
+
+# --------------------------------------------------------------------------------------
+# Daily credit news
+# --------------------------------------------------------------------------------------
+elif page == "Daily credit news":
+    news_page.render()
 
 # --------------------------------------------------------------------------------------
 # Rates & yield curve
