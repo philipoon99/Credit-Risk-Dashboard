@@ -1,9 +1,12 @@
 """Render every page of the Streamlit app headlessly (needs the downloaded database)."""
+import os
+
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from cit import news_ingest
+from cit import config, news_ingest
+from cit.analytics import panel
 from cit.config import DB_PATH
 
 PAGES = ["Overview", "Daily credit news", "Rates & yield curve", "Credit spreads", "Macro & credit conditions",
@@ -60,3 +63,21 @@ def test_consecutive_page_switches_are_not_dropped():
                         ("Data quality", "Data quality & pipeline status")]:
         at.sidebar.radio[0].set_value(page).run()   # no extra run in between: that would hide a dropped click
         assert at.title[0].value == title
+
+
+@pytest.mark.skipif(not DB_PATH.exists(), reason="run scripts/refresh_data.py first")
+def test_database_refresh_invalidates_cached_data(tmp_path, monkeypatch):
+    stamp = tmp_path / "db"     # stands in for the database file's mtime; data still comes from the real one
+    stamp.touch()
+    monkeypatch.setattr(config, "DB_PATH", stamp)
+    calls, build = [], panel.build_monthly_panel
+    monkeypatch.setattr(panel, "build_monthly_panel", lambda *a, **k: calls.append(1) or build(*a, **k))
+    at = AppTest.from_file("app/streamlit_app.py", default_timeout=300)
+    at.run()
+    n = len(calls)
+    at.run()
+    assert len(calls) == n      # unchanged file: served from cache
+    os.utime(stamp, (1, 1))
+    at.run()
+    assert not at.exception, at.exception
+    assert len(calls) > n
