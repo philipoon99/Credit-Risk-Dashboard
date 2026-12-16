@@ -50,3 +50,13 @@ def test_page_survives_rerun_and_deep_link(page, slug):
     linked.run()
     assert not linked.exception, linked.exception
     assert linked.sidebar.radio[0].value == page
+
+
+@pytest.mark.skipif(not DB_PATH.exists(), reason="run scripts/refresh_data.py first")
+def test_consecutive_page_switches_are_not_dropped():
+    at = AppTest.from_file("app/streamlit_app.py", default_timeout=300)
+    at.run()
+    for page, title in [("Credit spreads", "Corporate credit spreads"), ("Credit cycle", "Credit cycle indicator"),
+                        ("Data quality", "Data quality & pipeline status")]:
+        at.sidebar.radio[0].set_value(page).run()   # no extra run in between: that would hide a dropped click
+        assert at.title[0].value == title

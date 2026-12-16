@@ -46,8 +46,13 @@ def early_warning(_v: float, target: str):
     _, actual, known = load(_v)
     df = ew.model_frame(known, actual, target)
     model = ew.fit_logit(df, target)
-    bt = ew.backtest(df, target)
-    return df, ew.coef_table(model), ew.in_sample_probability(model, df), ew.latest_probability(model, df), bt
+    return df, ew.coef_table(model), ew.in_sample_probability(model, df), ew.latest_probability(model, df)
+
+
+@st.cache_data(show_spinner="Running the out-of-sample backtest ...")
+def early_warning_backtest(_v: float, target: str):
+    # separate from early_warning(): it is slow and the Overview page does not need it
+    return ew.backtest(early_warning(_v, target)[0], target)
 
 
 @st.cache_data
@@ -95,7 +100,7 @@ V = db_version()
 series, actual, known = load(V)
 usrec = series.get("USREC")
 
-# Page name -> unique ?page= value. Slugs must be unique: the radio's default comes from the URL on every run.
+# Page name -> unique ?page= value.
 PAGE_SLUGS = {"Overview": "overview", "Daily credit news": "news", "Rates & yield curve": "rates", "Credit spreads": "spreads",
               "Macro & credit conditions": "macro", "Credit cycle": "cycle", "Early warning": "early",
               "Credit migration": "migration", "Stress testing": "stress", "Sovereign risk (Asia)": "sovereign",
@@ -103,9 +108,12 @@ PAGE_SLUGS = {"Overview": "overview", "Daily credit news": "news", "Rates & yiel
 PAGES = list(PAGE_SLUGS)
 with st.sidebar:
     st.markdown("### Credit Intelligence Terminal")
-    qp = st.query_params.get("page", "").lower()
-    start = next((i for i, slug in enumerate(PAGE_SLUGS.values()) if slug == qp), 0)
-    page = st.radio("Module", PAGES, index=start, label_visibility="collapsed")
+    # The URL only sets the page a session opens on. Passing it as the radio's index on every run would
+    # change the widget's identity after each switch, and Streamlit would then drop the next click.
+    if "page" not in st.session_state:
+        qp = st.query_params.get("page", "").lower()
+        st.session_state["page"] = next((name for name, slug in PAGE_SLUGS.items() if slug == qp), PAGES[0])
+    page = st.radio("Module", PAGES, key="page", label_visibility="collapsed")
     st.query_params["page"] = PAGE_SLUGS[page]
     st.divider()
     meta = db.read_table("series_meta")
@@ -121,7 +129,7 @@ if page == "Overview":
     si = cycle.stress_index(actual)
     d_si, v_si = last_valid(si["stress_index"])
     regime = si["regime"].dropna().iloc[-1]
-    df_rec, _, _, (d_p, p_rec), _ = early_warning(V, "recession_12m")
+    df_rec, _, _, (d_p, p_rec) = early_warning(V, "recession_12m")
 
     c = st.columns(3)
     c[0].metric(f"Credit Stress Index ({d_si:%b %Y})", f"{v_si:+.2f} σ",
@@ -321,7 +329,7 @@ elif page == "Early warning":
     target_label = st.radio("What are we trying to anticipate (12 months ahead)?",
                             ["US recession starts", "Business-loan delinquency rises ≥ 0.5pp"], horizontal=True)
     target = "recession_12m" if target_label.startswith("US") else "delinquency_up"
-    df, coefs, prob, (d_p, p_now), bt = early_warning(V, target)
+    df, coefs, prob, (d_p, p_now) = early_warning(V, target)
 
     c = st.columns([1, 2])
     c[0].metric(f"Probability, features as of {d_p:%b %Y}", f"{p_now:.0%}")
@@ -343,6 +351,7 @@ elif page == "Early warning":
     st.plotly_chart(fig, use_container_width=True, theme=None)
 
     st.markdown("#### Out-of-sample backtest (expanding window, refit yearly, since 2000)")
+    bt = early_warning_backtest(V, target)
     scores = ew.score_backtest(bt)
     st.dataframe(scores.style.format({"AUC": "{:.2f}", "Brier score": "{:.3f}", "Base-rate Brier": "{:.3f}"}),
                  use_container_width=True)

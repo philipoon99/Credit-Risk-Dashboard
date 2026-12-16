@@ -111,6 +111,7 @@ def small_multiples(panels: dict[str, pd.Series], cols: int = 4, shared_y: bool 
     from plotly.subplots import make_subplots
 
     names = list(panels)
+    traces, lines = [], []      # added in one go: per-subplot add_trace/add_hline calls are slow
     rows = -(-len(names) // cols)
     fig = make_subplots(rows=rows, cols=cols, subplot_titles=names, shared_yaxes="all" if shared_y else False,
                         shared_xaxes="all", horizontal_spacing=0.04, vertical_spacing=0.42 / max(rows, 1))
@@ -127,11 +128,17 @@ def small_multiples(panels: dict[str, pd.Series], cols: int = 4, shared_y: bool 
         for part, dash in parts:
             if part.empty:
                 continue
-            fig.add_trace(go.Scatter(x=part.index, y=part.values, mode="lines", showlegend=False, name=name,
-                                     line=dict(width=2, color=SERIES[0], dash=dash),
-                                     hovertemplate=f"%{{x}}: %{{y:{hover_fmt}}}<extra>{name}</extra>"), row=r, col=c)
+            traces.append((go.Scatter(x=part.index, y=part.values, mode="lines", showlegend=False, name=name,
+                                      line=dict(width=2, color=SERIES[0], dash=dash),
+                                      hovertemplate=f"%{{x}}: %{{y:{hover_fmt}}}<extra>{name}</extra>"), r, c))
+        n = "" if k == 0 else k + 1     # plotly numbers subplot axes row by row
         for y, label in ref_lines or []:
-            fig.add_hline(y=y, line=dict(color=AXIS, width=1), row=r, col=c)
+            lines.append(dict(type="line", x0=0, x1=1, xref=f"x{n} domain", y0=y, y1=y, yref=f"y{n}",
+                              line=dict(color=AXIS, width=1)))
+    if traces:
+        ts, rs, cs = zip(*traces)
+        fig.add_traces(list(ts), rows=list(rs), cols=list(cs))
+    fig.update_layout(shapes=lines)
     base_layout(fig, title, None, row_height * rows + (60 if title else 30), legend=False)
     fig.update_layout(hovermode="closest", margin=dict(l=48, r=16, t=80 if title else 40, b=32))
     fig.update_annotations(font=dict(size=12, color=INK))
