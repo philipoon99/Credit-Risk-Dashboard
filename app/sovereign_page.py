@@ -19,15 +19,15 @@ ISO = [c.iso3 for c in COUNTRIES]
 
 
 @st.cache_data(show_spinner="Building sovereign panel ...")
-def load_panel(_v: float):
+def load_panel(v: float):
     obs = load_sovereign()
     fred = db.load_series()
     return obs, fred, sv.annual_panel(obs, fred)
 
 
 @st.cache_data(show_spinner="Scoring history ...")
-def history(_v: float, weights: tuple, missing: str, first: int, last: int):
-    _, _, panel = load_panel(_v)
+def history(v: float, weights: tuple, missing: str, first: int, last: int):
+    _, _, panel = load_panel(v)
     return sv.score_history(panel, list(range(first, last + 1)), dict(weights), missing=missing)
 
 

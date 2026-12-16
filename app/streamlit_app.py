@@ -34,7 +34,7 @@ def db_version() -> float:
 
 
 @st.cache_data(show_spinner="Loading series ...")
-def load(_v: float):
+def load(v: float):
     series = db.load_series()
     actual = P.build_monthly_panel(series)
     known = P.build_monthly_panel(series, as_known=True)
@@ -42,22 +42,22 @@ def load(_v: float):
 
 
 @st.cache_data(show_spinner="Fitting early-warning models ...")
-def early_warning(_v: float, target: str):
-    _, actual, known = load(_v)
+def early_warning(v: float, target: str):
+    _, actual, known = load(v)
     df = ew.model_frame(known, actual, target)
     model = ew.fit_logit(df, target)
     return df, ew.coef_table(model), ew.in_sample_probability(model, df), ew.latest_probability(model, df)
 
 
 @st.cache_data(show_spinner="Running the out-of-sample backtest ...")
-def early_warning_backtest(_v: float, target: str):
+def early_warning_backtest(v: float, target: str):
     # separate from early_warning(): it is slow and the Overview page does not need it
-    return ew.backtest(early_warning(_v, target)[0], target)
+    return ew.backtest(early_warning(v, target)[0], target)
 
 
 @st.cache_data
-def satellite(_v: float, lgd: float):
-    _, actual, _ = load(_v)
+def satellite(v: float, lgd: float):
+    _, actual, _ = load(v)
     sat = stress.satellite_frame(P.to_quarterly(actual), lgd)
     return sat
 
